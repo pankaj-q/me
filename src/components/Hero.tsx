@@ -1,12 +1,12 @@
 import { motion } from 'framer-motion'
-import { ArrowDownRight, Check, Copy } from 'lucide-react'
+import { ArrowDownRight, Check, Copy, FileText } from 'lucide-react'
 import { useState } from 'react'
 import { PROFILE } from '../data/portfolio'
 import { useSound } from '../lib/soundContext'
 import { Highlight } from './Highlight'
 import { GitHubIcon, LinkedInIcon } from './Icons'
 
-export function Hero() {
+export function Hero({ onOpenResume }: { onOpenResume: () => void }) {
   const { play } = useSound()
   const [copied, setCopied] = useState(false)
 
@@ -68,6 +68,18 @@ export function Hero() {
           <span>Selected work</span>
           <ArrowDownRight className="h-4 w-4" />
         </a>
+
+        <button
+          type="button"
+          onClick={() => {
+            play('open')
+            onOpenResume()
+          }}
+          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--card-bg)] px-4 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface)]"
+        >
+          <FileText className="h-4 w-4 text-[var(--ink-muted)]" />
+          <span>Resume</span>
+        </button>
 
         <button
           type="button"

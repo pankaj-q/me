@@ -1,8 +1,12 @@
 import { motion } from 'framer-motion'
-import { CREDENTIALS, EDUCATION, EXPERIENCE, SKILL_GROUPS } from '../data/portfolio'
+import { FileText } from 'lucide-react'
+import { CREDENTIALS, EDUCATION, EXPERIENCE, LEADERSHIP, SKILL_GROUPS } from '../data/portfolio'
+import { useSound } from '../lib/soundContext'
 import { Highlight } from './Highlight'
 
-export function ExperienceSection() {
+export function ExperienceSection({ onOpenResume }: { onOpenResume: () => void }) {
+  const { play } = useSound()
+
   return (
     <section id="experience" className="mx-auto max-w-5xl scroll-mt-20 border-t border-[var(--border)] px-5 py-16 sm:px-8 sm:py-20">
       <div className="grid gap-14 lg:grid-cols-[1fr_1.15fr]">
@@ -53,10 +57,25 @@ export function ExperienceSection() {
               <p className="font-mono-tech mt-1.5 text-xs text-[var(--ink)]">{EDUCATION.grade}</p>
             </div>
 
+            {/* Leadership */}
+            {LEADERSHIP.map((item) => (
+              <div key={item.role} className="border-l border-[var(--border)] pl-5">
+                <h3 className="text-base font-semibold text-[var(--ink)]">{item.role}</h3>
+                <p className="text-sm text-[var(--ink-secondary)]">{item.org}</p>
+                <ul className="mt-2.5 space-y-1.5 text-sm text-[var(--ink-secondary)]">
+                  {item.points.map((pt) => (
+                    <li key={pt} className="leading-relaxed">
+                      {pt}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+
             {/* Certifications & Problem Solving */}
             <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
               <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
-                Certifications &amp; Problem Solving
+                Certifications &amp; Activities
               </p>
               <ul className="mt-2.5 space-y-1.5 text-sm text-[var(--ink-secondary)]">
                 {CREDENTIALS.map((cred) => (
@@ -64,6 +83,18 @@ export function ExperienceSection() {
                 ))}
               </ul>
             </div>
+
+            <button
+              type="button"
+              onClick={() => {
+                play('open')
+                onOpenResume()
+              }}
+              className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--card-bg)] px-4 py-2 text-xs font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface)]"
+            >
+              <FileText className="h-3.5 w-3.5 text-[var(--ink-muted)]" />
+              <span>Preview Resume (PDF)</span>
+            </button>
           </div>
         </motion.div>
 

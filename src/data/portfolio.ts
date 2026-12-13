@@ -28,6 +28,7 @@ export const PROFILE = {
   phone: '+91-8449309324',
   github: 'https://github.com/pankaj-q',
   linkedin: 'https://www.linkedin.com/in/pankaj-q/',
+  resumeUrl: '/Pankaj_Kumar_Resume.pdf',
   bio: 'Final-year Computer Science undergraduate engineering distributed Node.js & TypeScript backends, Redis-backed real-time systems, and applied AI workflows deployed on AWS.',
 }
 
@@ -221,9 +222,21 @@ export const EDUCATION = {
   grade: 'CGPA: 7.96 / 10 (~72%)',
 }
 
+export const LEADERSHIP = [
+  {
+    role: 'General Secretary — Training & Placement Cell',
+    org: 'Rajkiya Engineering College, Azamgarh',
+    points: [
+      'Supported placement activities and coordinated students and volunteers.',
+      'Organised meetings and communicated with recruiters.',
+    ],
+  },
+]
+
 export const CREDENTIALS = [
   'Oracle Cloud Infrastructure 2025 Certified AI Foundations Associate (Nov 2025 – Nov 2027)',
   'Solved 150+ LeetCode problems in Java (arrays, linked lists, trees, graphs, dynamic programming)',
+  'Actively participate in hackathons.',
 ]
 
 export const SKILL_GROUPS = [

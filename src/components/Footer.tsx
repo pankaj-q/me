@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { ArrowUpRight, Check, Copy, Mail, Phone } from 'lucide-react'
+import { ArrowUpRight, Check, Copy, FileText, Mail, Phone } from 'lucide-react'
 import { useState } from 'react'
 import { PROFILE } from '../data/portfolio'
 import { useSound } from '../lib/soundContext'
@@ -7,7 +7,7 @@ import { Highlight } from './Highlight'
 
 const CURRENT_YEAR = new Date().getFullYear()
 
-export function Footer() {
+export function Footer({ onOpenResume }: { onOpenResume: () => void }) {
   const { play } = useSound()
   const [copied, setCopied] = useState(false)
 
@@ -79,6 +79,17 @@ export function Footer() {
         </p>
 
         <div className="flex items-center gap-5">
+          <button
+            type="button"
+            onClick={() => {
+              play('open')
+              onOpenResume()
+            }}
+            className="inline-flex cursor-pointer items-center gap-1 transition-colors hover:text-[var(--ink)]"
+          >
+            <span>Resume</span>
+            <FileText className="h-3.5 w-3.5" />
+          </button>
           <a
             href={PROFILE.github}
             target="_blank"

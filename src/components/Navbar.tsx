@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { Moon, Sun, Volume2, VolumeX } from 'lucide-react'
+import { FileText, Moon, Sun, Volume2, VolumeX } from 'lucide-react'
 import { useSound } from '../lib/soundContext'
 import { useTheme } from '../lib/themeContext'
 
@@ -10,7 +10,7 @@ const NAV_LINKS = [
   { label: 'Contact', href: '#contact' },
 ]
 
-export function Navbar() {
+export function Navbar({ onOpenResume }: { onOpenResume: () => void }) {
   const { enabled, toggle: toggleSound, play } = useSound()
   const { isDark, toggle: toggleTheme } = useTheme()
 
@@ -37,6 +37,18 @@ export function Navbar() {
               {item.label}
             </a>
           ))}
+
+          <button
+            type="button"
+            onClick={() => {
+              play('open')
+              onOpenResume()
+            }}
+            className="hidden cursor-pointer items-center gap-1 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:text-[var(--ink)] sm:inline-flex sm:text-sm"
+          >
+            <span>Resume</span>
+            <FileText className="h-3.5 w-3.5" />
+          </button>
 
           <div className="flex items-center gap-2">
             <button
