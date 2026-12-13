@@ -47,6 +47,7 @@ A fast, static, single-page portfolio designed around high-contrast editorial ty
 
 ```text
 ├── index.html                        # Document shell, Google Fonts & CSP-safe theme init
+├── vercel.json                       # Vercel security headers, CSP & asset caching rules
 ├── public/
 │   ├── favicon.svg                   # Monogram favicon
 │   ├── theme-init.js                 # Pre-paint dark mode class initializer
@@ -111,6 +112,21 @@ Place your edited introduction video at `public/intro.mp4`.
 aws s3 cp ./intro.mp4 s3://<your-bucket>/intro.mp4 --content-type "video/mp4" --cache-control "no-cache, max-age=0"
 aws cloudfront create-invalidation --distribution-id <YOUR_DISTRIBUTION_ID> --paths "/intro.mp4"
 ```
+
+---
+
+## Deploying to Vercel (Recommended)
+
+`vercel.json` is preconfigured with Vite build settings, SPA routing, strict security headers (CSP, HSTS, `X-Frame-Options: DENY`, `nosniff`), and asset caching rules.
+
+```bash
+# Deploy directly from CLI (no Git repo required)
+npx vercel --prod
+```
+
+Or connect your GitHub repository in Vercel (**Framework Preset:** `Vite`, **Build Command:** `npm run build`, **Output Directory:** `dist`) for automatic deployments on every push.
+
+To update your intro video on Vercel later, replace `public/intro.mp4` and redeploy (`npx vercel --prod` or `git push`).
 
 ---
 
