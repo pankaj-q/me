@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Pause, Play, Upload, Volume2, VolumeX } from 'lucide-react'
-import { useRef, useState, type ChangeEvent } from 'react'
+import { useEffect, useRef, useState, type ChangeEvent } from 'react'
 import { useSound } from '../lib/soundContext'
 import { Highlight } from './Highlight'
 
@@ -22,6 +22,7 @@ export function IntroVideo() {
   const { play } = useSound()
   const videoRef = useRef<HTMLVideoElement | null>(null)
   const fileInputRef = useRef<HTMLInputElement | null>(null)
+  const objectUrlRef = useRef<string | null>(null)
 
   const [videoSrc, setVideoSrc] = useState<string>('/intro.mp4')
   const [hasVideo, setHasVideo] = useState<boolean>(false)
@@ -29,6 +30,14 @@ export function IntroVideo() {
   const [isMuted, setIsMuted] = useState<boolean>(false)
   const [currentTime, setCurrentTime] = useState<number>(0)
   const [duration, setDuration] = useState<number>(60)
+
+  useEffect(() => {
+    return () => {
+      if (objectUrlRef.current) {
+        URL.revokeObjectURL(objectUrlRef.current)
+      }
+    }
+  }, [])
 
   const togglePlay = () => {
     const el = videoRef.current
@@ -57,9 +66,13 @@ export function IntroVideo() {
 
   const handleFilePick = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0]
-    if (!file) return
+    if (!file || !file.type.startsWith('video/')) return
+    if (objectUrlRef.current) {
+      URL.revokeObjectURL(objectUrlRef.current)
+    }
     play('open')
     const url = URL.createObjectURL(file)
+    objectUrlRef.current = url
     setVideoSrc(url)
     setHasVideo(true)
     setIsPlaying(false)

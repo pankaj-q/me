@@ -132,6 +132,15 @@ export function SoundProvider({ children }: { children: ReactNode }) {
     }
   }, [enabled])
 
+  useEffect(() => {
+    return () => {
+      if (ctxRef.current) {
+        void ctxRef.current.close()
+        ctxRef.current = null
+      }
+    }
+  }, [])
+
   const play = useCallback(
     (cue: SoundCue = 'click') => {
       if (!enabled) return

@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Check, Copy, FileText, Mail, Phone } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { PROFILE } from '../data/portfolio'
 import { useSound } from '../lib/soundContext'
 import { Highlight } from './Highlight'
@@ -9,14 +9,26 @@ const CURRENT_YEAR = new Date().getFullYear()
 
 export function Footer({ onOpenResume }: { onOpenResume: () => void }) {
   const { play } = useSound()
-  const [copied, setCopied] = useState(false)
+  const [copiedEmail, setCopiedEmail] = useState<string | null>(null)
+  const copyTimerRef = useRef<number | null>(null)
 
-  const copyEmail = async () => {
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current)
+      }
+    }
+  }, [])
+
+  const copyEmail = async (email: string) => {
     try {
-      await navigator.clipboard.writeText(PROFILE.email)
+      await navigator.clipboard.writeText(email)
       play('copy')
-      setCopied(true)
-      window.setTimeout(() => setCopied(false), 1800)
+      setCopiedEmail(email)
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current)
+      }
+      copyTimerRef.current = window.setTimeout(() => setCopiedEmail(null), 1800)
     } catch {
       play('click')
     }
@@ -43,14 +55,29 @@ export function Footer({ onOpenResume }: { onOpenResume: () => void }) {
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 md:max-w-lg md:justify-end">
           <button
             type="button"
-            onClick={copyEmail}
+            onClick={() => copyEmail(PROFILE.email)}
             className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[var(--cta-bg)] px-5 py-2.5 text-sm font-medium text-[var(--cta-ink)] transition-opacity hover:opacity-85"
           >
-            {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
-            <span>{copied ? 'Email copied' : PROFILE.email}</span>
+            {copiedEmail === PROFILE.email ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
+            <span>{copiedEmail === PROFILE.email ? 'Email copied' : PROFILE.email}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => copyEmail(PROFILE.secondaryEmail)}
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--card-bg)] px-4 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface)]"
+          >
+            {copiedEmail === PROFILE.secondaryEmail ? (
+              <Check className="h-4 w-4 text-[var(--status-live)]" />
+            ) : (
+              <Copy className="h-4 w-4 text-[var(--ink-muted)]" />
+            )}
+            <span className="font-mono-tech text-xs">
+              {copiedEmail === PROFILE.secondaryEmail ? 'Email copied' : PROFILE.secondaryEmail}
+            </span>
           </button>
 
           <a

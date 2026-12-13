@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { ArrowDownRight, Check, Copy, FileText } from 'lucide-react'
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { PROFILE } from '../data/portfolio'
 import { useSound } from '../lib/soundContext'
 import { Highlight } from './Highlight'
@@ -9,13 +9,25 @@ import { GitHubIcon, LinkedInIcon } from './Icons'
 export function Hero({ onOpenResume }: { onOpenResume: () => void }) {
   const { play } = useSound()
   const [copied, setCopied] = useState(false)
+  const copyTimerRef = useRef<number | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current)
+      }
+    }
+  }, [])
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(PROFILE.email)
       play('copy')
       setCopied(true)
-      window.setTimeout(() => setCopied(false), 1800)
+      if (copyTimerRef.current !== null) {
+        window.clearTimeout(copyTimerRef.current)
+      }
+      copyTimerRef.current = window.setTimeout(() => setCopied(false), 1800)
     } catch {
       play('click')
     }

@@ -25,11 +25,12 @@ export const PROFILE = {
   batch: "B.Tech CSE & IT '27",
   location: 'India · Open to Backend & Full-Stack Roles',
   email: 'codepankaj84@gmail.com',
+  secondaryEmail: 'pankajq@icloud.com',
   phone: '+91-8449309324',
   github: 'https://github.com/pankaj-q',
   linkedin: 'https://www.linkedin.com/in/pankaj-q/',
   resumeUrl: '/Pankaj_Kumar_Resume.pdf',
-  bio: 'Final-year Computer Science undergraduate engineering distributed Node.js & TypeScript backends, Redis-backed real-time systems, and applied AI workflows deployed on AWS.',
+  bio: 'Final-year Information Technology & Computer Science undergraduate engineering distributed Node.js & TypeScript backends, Redis-backed real-time systems, and applied AI workflows deployed on AWS.',
 }
 
 export const PROJECTS: Project[] = [
