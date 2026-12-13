@@ -29,6 +29,8 @@ const slideVariants = {
   }),
 }
 
+const AUTO_SLIDE_MS = 3500
+
 export function ProjectsSection() {
   const { play } = useSound()
   const [activeFilter, setActiveFilter] = useState<FilterOption>('All')
@@ -59,9 +61,9 @@ export function ProjectsSection() {
     const timer = window.setInterval(() => {
       setDirection(1)
       setActiveIndex((prev) => (prev + 1) % visibleProjects.length)
-    }, 5000)
+    }, AUTO_SLIDE_MS)
     return () => window.clearInterval(timer)
-  }, [autoPlay, isPaused, selectedProject, visibleProjects.length])
+  }, [autoPlay, isPaused, selectedProject, visibleProjects.length, safeIndex])
 
   return (
     <section id="projects" className="mx-auto max-w-5xl scroll-mt-20 px-5 py-16 sm:px-8 sm:py-20">
@@ -115,12 +117,22 @@ export function ProjectsSection() {
 
       {/* One-by-One Sliding Spotlight Stage */}
       {currentProject && (
-        <div
-          className="mt-10"
-          onMouseEnter={() => setIsPaused(true)}
-          onMouseLeave={() => setIsPaused(false)}
-        >
-          <div className="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card-bg)]">
+        <div className="mt-10">
+          <div
+            onMouseEnter={() => setIsPaused(true)}
+            onMouseLeave={() => setIsPaused(false)}
+            className="relative overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card-bg)]"
+          >
+            {autoPlay && !isPaused && !selectedProject && (
+              <motion.div
+                key={`progress-${currentProject.id}-${safeIndex}`}
+                initial={{ scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{ duration: AUTO_SLIDE_MS / 1000, ease: 'linear' }}
+                style={{ originX: 0 }}
+                className="absolute inset-x-0 top-0 z-20 h-[2px] bg-[var(--ink)]"
+              />
+            )}
             <AnimatePresence mode="wait" custom={direction} initial={false}>
               <motion.article
                 key={currentProject.id}
@@ -297,10 +309,16 @@ export function ProjectsSection() {
                 type="button"
                 onClick={() => {
                   play('switch')
+                  setIsPaused(false)
                   setAutoPlay((prev) => !prev)
                 }}
                 aria-label={autoPlay ? 'Pause auto-slide' : 'Auto-slide projects'}
-                className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] px-3 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+                aria-pressed={autoPlay}
+                className={`inline-flex cursor-pointer items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors ${
+                  autoPlay
+                    ? 'border-[var(--cta-bg)] bg-[var(--cta-bg)] text-[var(--cta-ink)]'
+                    : 'border-[var(--border)] bg-[var(--surface)] text-[var(--ink-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--ink)]'
+                }`}
               >
                 {autoPlay ? <Pause className="h-3 w-3" /> : <Play className="h-3 w-3" />}
                 <span>{autoPlay ? 'Auto on' : 'Auto slide'}</span>
