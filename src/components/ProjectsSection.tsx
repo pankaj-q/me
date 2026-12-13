@@ -22,12 +22,12 @@ export function ProjectsSection() {
 
   return (
     <section id="projects" className="mx-auto max-w-5xl scroll-mt-20 px-5 py-16 sm:px-8 sm:py-20">
-      <div className="flex flex-col justify-between gap-6 border-b border-[var(--border)] pb-8 sm:flex-row sm:items-end">
-        <div>
+      <div className="flex flex-col justify-between gap-5 border-b border-[var(--border)] pb-8 lg:flex-row lg:items-end">
+        <div className="min-w-0">
           <p className="font-mono-tech text-xs uppercase tracking-widest text-[var(--ink-muted)]">
             02 / Selected &amp; Live Builds
           </p>
-          <h2 className="font-serif-display mt-1 text-3xl text-[var(--ink)] sm:text-5xl">
+          <h2 className="font-serif-display mt-1 text-3xl text-[var(--ink)] sm:text-4xl">
             Production apps &amp; <Highlight delay={0.15}>shipped systems</Highlight>.
           </h2>
         </div>
@@ -36,7 +36,7 @@ export function ProjectsSection() {
         <div
           role="tablist"
           aria-label="Filter projects by category"
-          className="flex flex-wrap gap-1.5 rounded-full border border-[var(--border)] bg-[var(--surface)] p-1"
+          className="inline-flex max-w-full shrink-0 flex-nowrap items-center gap-1 overflow-x-auto rounded-full border border-[var(--border)] bg-[var(--surface)] p-1"
         >
           {FILTERS.map((filter) => {
             const isActive = activeFilter === filter
@@ -50,7 +50,7 @@ export function ProjectsSection() {
                   play('switch')
                   setActiveFilter(filter)
                 }}
-                className={`relative cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                className={`relative shrink-0 cursor-pointer whitespace-nowrap rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
                   isActive ? 'text-[var(--ink)]' : 'text-[var(--ink-secondary)] hover:text-[var(--ink)]'
                 }`}
               >
