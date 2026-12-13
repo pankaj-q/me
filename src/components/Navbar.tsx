@@ -16,17 +16,17 @@ export function Navbar({ onOpenResume }: { onOpenResume: () => void }) {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[var(--border)] bg-[var(--nav-bg)] backdrop-blur-md transition-colors duration-200">
-      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between px-5 sm:px-8">
+      <div className="mx-auto flex h-14 max-w-5xl items-center justify-between gap-3 px-5 sm:px-8">
         <a
           href="#top"
           onClick={() => play('click')}
-          className="flex items-center gap-2.5 text-sm font-medium tracking-tight text-[var(--ink)]"
+          className="flex shrink-0 items-center gap-2.5 text-sm font-medium tracking-tight text-[var(--ink)]"
         >
           <span className="font-serif-display text-xl italic">pk.</span>
           <span className="hidden text-[var(--ink-secondary)] sm:inline">Pankaj Kumar</span>
         </a>
 
-        <nav className="flex items-center gap-4 sm:gap-6" aria-label="Primary navigation">
+        <nav className="flex items-center gap-3 sm:gap-6" aria-label="Primary navigation">
           {NAV_LINKS.map((item) => (
             <a
               key={item.href}

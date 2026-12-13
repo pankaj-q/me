@@ -18,8 +18,7 @@ src/
     ├── Navbar.tsx            # Minimal header + Sound On/Off toggle
     ├── Hero.tsx              # Editorial typography hero + click-to-copy email
     ├── IntroVideo.tsx        # Edited-style 60s intro video studio frame
-    ├── ProjectsSection.tsx   # Category filters + project grid
-    ├── ProjectCard.tsx       # 2.2s looping .mp4 preview cards
+    ├── ProjectsSection.tsx   # One-by-one sliding spotlight & episode rail
     ├── ProjectModal.tsx      # Architecture & engineering details modal
     ├── ExperienceSection.tsx # Experience, education, certifications & skills
     └── Footer.tsx            # Contact CTA & links
