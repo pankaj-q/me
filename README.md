@@ -1,6 +1,6 @@
 <div align="center">
 
-# Pankaj Kumar — Engineering Portfolio
+# Pankaj Kumar — Backend Developer
 
 **Minimal editorial developer portfolio built with React 19, TypeScript, Vite 8, Tailwind CSS v4, Framer Motion, and a zero-dependency Web Audio micro-sound engine.**
 
