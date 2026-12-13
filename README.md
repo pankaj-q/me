@@ -102,11 +102,11 @@ npm run preview
 
 ## Updating the 60-Second Intro Video
 
-Place your edited introduction video at `public/intro.mp4`.
+Upload your compressed `intro.mp4` to a private **S3 bucket** fronted by **CloudFront (OAC)** and set `VITE_INTRO_VIDEO_URL` (see `.env.example`) in Vercel Environment Variables—or place it at `public/intro.mp4`.
 
 - **During local development (`npm run dev`):** A **Preview local video** button is visible in the intro section so you can test local clips without committing them.
 - **In production (`npm run build`):** The upload/preview button is stripped via `import.meta.env.DEV`—visitors only see the video player.
-- **Updating after AWS deployment (without rebuilding):** Because `/intro.mp4` is served as a static root asset, you can replace it directly in S3 and invalidate CloudFront:
+- **Updating without redeploying Vercel:** Overwrite `intro.mp4` in S3 and invalidate CloudFront:
 
 ```bash
 aws s3 cp ./intro.mp4 s3://<your-bucket>/intro.mp4 --content-type "video/mp4" --cache-control "no-cache, max-age=0"

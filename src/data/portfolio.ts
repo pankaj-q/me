@@ -30,6 +30,9 @@ export const PROFILE = {
   github: 'https://github.com/pankaj-q',
   linkedin: 'https://www.linkedin.com/in/pankaj-q/',
   resumeUrl: '/Pankaj_Kumar_Resume.pdf',
+  introVideoUrl:
+    import.meta.env.VITE_INTRO_VIDEO_URL?.trim() ||
+    'https://d1z4zh79u18twt.cloudfront.net/intro.mp4',
   bio: 'Final-year Information Technology & Computer Science undergraduate engineering distributed Node.js & TypeScript backends, Redis-backed real-time systems, and applied AI workflows deployed on AWS.',
 }
 

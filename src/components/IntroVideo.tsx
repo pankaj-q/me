@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion'
 import { Pause, Play, Upload, Volume2, VolumeX } from 'lucide-react'
 import { useEffect, useRef, useState, type ChangeEvent } from 'react'
+import { PROFILE } from '../data/portfolio'
 import { useSound } from '../lib/soundContext'
 import { Highlight } from './Highlight'
 
@@ -24,7 +25,7 @@ export function IntroVideo() {
   const fileInputRef = useRef<HTMLInputElement | null>(null)
   const objectUrlRef = useRef<string | null>(null)
 
-  const [videoSrc, setVideoSrc] = useState<string>('/intro.mp4')
+  const [videoSrc, setVideoSrc] = useState<string>(PROFILE.introVideoUrl)
   const [hasVideo, setHasVideo] = useState<boolean>(false)
   const [isPlaying, setIsPlaying] = useState<boolean>(false)
   const [isMuted, setIsMuted] = useState<boolean>(false)
