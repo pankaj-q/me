@@ -11,10 +11,12 @@ function formatTime(seconds: number) {
   return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`
 }
 
+const isDev = import.meta.env.DEV
+
 /**
  * Edited-style studio player frame reserved for Pankaj's 1-minute intro video.
- * Automatically picks up `/intro.mp4` from `public/` and also lets you preview
- * a local `.mp4` / `.mov` / `.webm` file directly in the browser.
+ * Plays `/intro.mp4` from `public/` for all visitors; local preview picking
+ * is enabled only during local development (`import.meta.env.DEV`).
  */
 export function IntroVideo() {
   const { play } = useSound()
@@ -84,24 +86,28 @@ export function IntroVideo() {
             </h2>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              play('click')
-              fileInputRef.current?.click()
-            }}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--card-bg)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--ink)]"
-          >
-            <Upload className="h-3.5 w-3.5" />
-            <span>{hasVideo ? 'Swap intro clip' : 'Preview local video'}</span>
-          </button>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept="video/*"
-            onChange={handleFilePick}
-            className="hidden"
-          />
+          {isDev && (
+            <>
+              <button
+                type="button"
+                onClick={() => {
+                  play('click')
+                  fileInputRef.current?.click()
+                }}
+                className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--card-bg)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--ink)]"
+              >
+                <Upload className="h-3.5 w-3.5" />
+                <span>{hasVideo ? 'Swap intro clip' : 'Preview local video'}</span>
+              </button>
+              <input
+                ref={fileInputRef}
+                type="file"
+                accept="video/*"
+                onChange={handleFilePick}
+                className="hidden"
+              />
+            </>
+          )}
         </div>
 
         {/* Edited Studio Frame */}
@@ -127,12 +133,20 @@ export function IntroVideo() {
                 <p className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-white/55">
                   Studio Video Slot · 01:00
                 </p>
-                <p className="font-serif-display mt-3 max-w-md text-2xl italic text-white/90 sm:text-3xl">
-                  Drop your 1-minute intro at <span className="underline decoration-amber-300/70 underline-offset-4">public/intro.mp4</span>
-                </p>
-                <p className="mt-2 max-w-md text-xs text-white/60 sm:text-sm">
-                  Styled with film vignette, live timecode, and lower-third typography so it looks studio-edited instead of raw.
-                </p>
+                {isDev ? (
+                  <>
+                    <p className="font-serif-display mt-3 max-w-md text-2xl italic text-white/90 sm:text-3xl">
+                      Drop your 1-minute intro at <span className="underline decoration-amber-300/70 underline-offset-4">public/intro.mp4</span>
+                    </p>
+                    <p className="mt-2 max-w-md text-xs text-white/60 sm:text-sm">
+                      Only visible locally in dev mode. Visitors only see the player once deployed.
+                    </p>
+                  </>
+                ) : (
+                  <p className="font-serif-display mt-3 max-w-md text-2xl italic text-white/90 sm:text-3xl">
+                    60-second introduction video coming soon.
+                  </p>
+                )}
               </div>
             )}
 
