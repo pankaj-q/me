@@ -16,8 +16,8 @@ const isDev = import.meta.env.DEV
 
 /**
  * Edited-style studio player frame reserved for Pankaj's 1-minute intro video.
- * Plays `/intro.mp4` from `public/` for all visitors; local preview picking
- * is enabled only during local development (`import.meta.env.DEV`).
+ * Plays `PROFILE.introVideoUrl` (CloudFront/S3 or `/intro.mp4`) for all visitors;
+ * local preview picking is enabled only during local development (`import.meta.env.DEV`).
  */
 export function IntroVideo() {
   const { play } = useSound()
@@ -26,7 +26,7 @@ export function IntroVideo() {
   const objectUrlRef = useRef<string | null>(null)
 
   const [videoSrc, setVideoSrc] = useState<string>(PROFILE.introVideoUrl)
-  const [hasVideo, setHasVideo] = useState<boolean>(false)
+  const [hasError, setHasError] = useState<boolean>(false)
   const [isPlaying, setIsPlaying] = useState<boolean>(false)
   const [isMuted, setIsMuted] = useState<boolean>(false)
   const [currentTime, setCurrentTime] = useState<number>(0)
@@ -42,7 +42,7 @@ export function IntroVideo() {
 
   const togglePlay = () => {
     const el = videoRef.current
-    if (!el || !hasVideo) {
+    if (!el || hasError) {
       play('click')
       return
     }
@@ -75,12 +75,16 @@ export function IntroVideo() {
     const url = URL.createObjectURL(file)
     objectUrlRef.current = url
     setVideoSrc(url)
-    setHasVideo(true)
+    setHasError(false)
     setIsPlaying(false)
     setCurrentTime(0)
   }
 
   const progress = duration > 0 ? Math.min(100, (currentTime / duration) * 100) : 0
+  const resolvedSrc =
+    !videoSrc.startsWith('blob:') && !videoSrc.includes('#')
+      ? `${videoSrc}#t=0.001`
+      : videoSrc
 
   return (
     <section id="intro" className="mx-auto max-w-5xl scroll-mt-20 px-5 py-12 sm:px-8 sm:py-16">
@@ -93,7 +97,7 @@ export function IntroVideo() {
         <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="font-mono-tech text-xs uppercase tracking-widest text-[var(--ink-muted)]">
-              01 / 60-Second Introduction
+              01 / Introduction
             </p>
             <h2 className="font-serif-display mt-1 text-3xl text-[var(--ink)] sm:text-4xl">
               Meet the engineer behind the <Highlight delay={0.2}>systems</Highlight>.
@@ -111,7 +115,7 @@ export function IntroVideo() {
                 className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--card-bg)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--ink)]"
               >
                 <Upload className="h-3.5 w-3.5" />
-                <span>{hasVideo ? 'Swap intro clip' : 'Preview local video'}</span>
+                <span>{!hasError ? 'Swap intro clip' : 'Preview local video'}</span>
               </button>
               <input
                 ref={fileInputRef}
@@ -127,22 +131,20 @@ export function IntroVideo() {
         {/* Edited Studio Frame */}
         <div className="relative overflow-hidden rounded-2xl border border-[var(--border-strong)] bg-[#111111] shadow-[0_20px_60px_-24px_rgba(17,17,17,0.22)]">
           <div className="relative aspect-video w-full overflow-hidden">
-            <video
-              ref={videoRef}
-              src={videoSrc}
-              playsInline
-              preload="metadata"
-              onClick={togglePlay}
-              onLoadedData={() => setHasVideo(true)}
-              onError={() => setHasVideo(false)}
-              onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
-              onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 60)}
-              onEnded={() => setIsPlaying(false)}
-              className={`h-full w-full cursor-pointer object-cover contrast-[1.03] saturate-[0.96] ${
-                hasVideo ? 'block' : 'hidden'
-              }`}
-            />
-            {!hasVideo && (
+            {!hasError ? (
+              <video
+                ref={videoRef}
+                src={resolvedSrc}
+                playsInline
+                preload="metadata"
+                onClick={togglePlay}
+                onError={() => setHasError(true)}
+                onTimeUpdate={(e) => setCurrentTime(e.currentTarget.currentTime)}
+                onLoadedMetadata={(e) => setDuration(e.currentTarget.duration || 60)}
+                onEnded={() => setIsPlaying(false)}
+                className="h-full w-full cursor-pointer object-cover contrast-[1.03] saturate-[0.96]"
+              />
+            ) : (
               <div className="flex h-full w-full flex-col items-center justify-center px-6 text-center text-white">
                 <p className="font-mono-tech text-[11px] uppercase tracking-[0.22em] text-white/55">
                   Studio Video Slot · 01:00
@@ -176,7 +178,7 @@ export function IntroVideo() {
               <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-black/45 px-3 py-1 backdrop-blur-md">
                 <span className={`h-1.5 w-1.5 rounded-full ${isPlaying ? 'animate-pulse bg-red-400' : 'bg-white/60'}`} />
                 <span className="font-mono-tech text-[11px] tracking-wider text-white/85">
-                  INTRO · 60S
+                  INTRO · {formatTime(duration)}
                 </span>
               </div>
 
@@ -186,7 +188,7 @@ export function IntroVideo() {
             </div>
 
             {/* Center Play Button */}
-            {hasVideo && !isPlaying && (
+            {!hasError && !isPlaying && (
               <motion.button
                 type="button"
                 onClick={togglePlay}
@@ -211,7 +213,7 @@ export function IntroVideo() {
                   </p>
                 </div>
 
-                {hasVideo && (
+                {!hasError && (
                   <div className="flex items-center gap-2">
                     <button
                       type="button"
