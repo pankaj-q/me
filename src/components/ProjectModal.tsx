@@ -76,7 +76,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
             exit={{ opacity: 0, y: 10, scale: 0.98 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[var(--border-strong)] bg-white shadow-2xl"
+            className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[var(--border-strong)] bg-[var(--card-bg)] shadow-2xl"
           >
             {/* Preview Media */}
             <div className="relative aspect-[16/9] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]">
@@ -89,7 +89,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   onClose()
                 }}
                 aria-label="Close project details"
-                className="absolute right-3.5 top-3.5 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-black/10 bg-white/95 text-[var(--ink)] shadow-sm transition-transform hover:scale-105"
+                className="absolute right-3.5 top-3.5 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] bg-[var(--badge-bg)] text-[var(--ink)] shadow-sm transition-transform hover:scale-105"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -155,7 +155,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                 {project.stack.map((tech) => (
                   <span
                     key={tech}
-                    className="font-mono-tech rounded-md border border-[var(--border)] bg-white px-2.5 py-1 text-xs text-[var(--ink-secondary)]"
+                    className="font-mono-tech rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1 text-xs text-[var(--ink-secondary)]"
                   >
                     {tech}
                   </span>
@@ -169,7 +169,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => play('click')}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--ink)] px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-85"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--cta-bg)] px-5 py-2.5 text-sm font-medium text-[var(--cta-ink)] transition-opacity hover:opacity-85"
                 >
                   <span>Visit Live App</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -179,7 +179,7 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => play('click')}
-                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-white px-5 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface)]"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--card-bg)] px-5 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface)]"
                 >
                   <GitHubIcon className="h-4 w-4" />
                   <span>Source Code</span>

@@ -47,7 +47,7 @@ export function Footer() {
           <button
             type="button"
             onClick={copyEmail}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-85"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full bg-[var(--cta-bg)] px-5 py-2.5 text-sm font-medium text-[var(--cta-ink)] transition-opacity hover:opacity-85"
           >
             {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             <span>{copied ? 'Email copied' : PROFILE.email}</span>
@@ -56,7 +56,7 @@ export function Footer() {
           <a
             href={`mailto:${PROFILE.email}`}
             onClick={() => play('click')}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-white px-4 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface)]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--card-bg)] px-4 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface)]"
           >
             <Mail className="h-4 w-4 text-[var(--ink-muted)]" />
             <span>Email</span>
@@ -65,7 +65,7 @@ export function Footer() {
           <a
             href={`tel:${PROFILE.phone}`}
             onClick={() => play('click')}
-            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-white px-4 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface)]"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--border-strong)] bg-[var(--card-bg)] px-4 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface)]"
           >
             <Phone className="h-4 w-4 text-[var(--ink-muted)]" />
             <span className="font-mono-tech text-xs">{PROFILE.phone}</span>

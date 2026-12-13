@@ -58,7 +58,7 @@ export function ProjectsSection() {
                   <motion.span
                     layoutId="project-filter-pill"
                     transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                    className="absolute inset-0 rounded-full border border-[var(--border)] bg-white shadow-xs"
+                    className="absolute inset-0 rounded-full border border-[var(--border)] bg-[var(--pill-active)] shadow-xs"
                   />
                 )}
                 <span className="relative z-10">{filter}</span>

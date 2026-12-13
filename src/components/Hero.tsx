@@ -63,7 +63,7 @@ export function Hero() {
         <a
           href="#projects"
           onClick={() => play('click')}
-          className="inline-flex items-center gap-2 rounded-full bg-[var(--ink)] px-5 py-2.5 text-sm font-medium text-white transition-transform hover:-translate-y-0.5 active:translate-y-0"
+          className="inline-flex items-center gap-2 rounded-full bg-[var(--cta-bg)] px-5 py-2.5 text-sm font-medium text-[var(--cta-ink)] transition-transform hover:-translate-y-0.5 active:translate-y-0"
         >
           <span>Selected work</span>
           <ArrowDownRight className="h-4 w-4" />
@@ -72,7 +72,7 @@ export function Hero() {
         <button
           type="button"
           onClick={handleCopyEmail}
-          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--border-strong)] bg-white px-4 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface)]"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--card-bg)] px-4 py-2.5 text-sm font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface)]"
         >
           {copied ? <Check className="h-4 w-4 text-[var(--status-live)]" /> : <Copy className="h-4 w-4 text-[var(--ink-muted)]" />}
           <span className="font-mono-tech text-xs sm:text-sm">
@@ -87,7 +87,7 @@ export function Hero() {
             rel="noopener noreferrer"
             onClick={() => play('click')}
             aria-label="GitHub profile"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-white text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
           >
             <GitHubIcon className="h-4 w-4" />
           </a>
@@ -97,7 +97,7 @@ export function Hero() {
             rel="noopener noreferrer"
             onClick={() => play('click')}
             aria-label="LinkedIn profile"
-            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-white text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
+            className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--card-bg)] text-[var(--ink-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--ink)]"
           >
             <LinkedInIcon className="h-4 w-4" />
           </a>

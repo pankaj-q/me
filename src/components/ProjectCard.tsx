@@ -25,7 +25,7 @@ export function ProjectCard({ project, index, onSelect }: ProjectCardProps) {
         play('open')
         onSelect(project)
       }}
-      className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-white transition-colors hover:border-[var(--border-strong)]"
+      className="group flex cursor-pointer flex-col overflow-hidden rounded-2xl border border-[var(--border)] bg-[var(--card-bg)] transition-colors hover:border-[var(--border-strong)]"
     >
       {/* 2.2s Looping Video Preview */}
       <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-[var(--border)] bg-[var(--surface)]">
@@ -51,10 +51,10 @@ export function ProjectCard({ project, index, onSelect }: ProjectCardProps) {
         )}
 
         <div className="pointer-events-none absolute left-3 top-3 flex items-center gap-2">
-          <span className="font-mono-tech rounded-full border border-black/10 bg-white/90 px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink)] backdrop-blur-sm">
+          <span className="font-mono-tech rounded-full border border-[var(--border)] bg-[var(--badge-bg)] px-2.5 py-0.5 text-[11px] font-medium text-[var(--ink)] backdrop-blur-sm">
             {project.index}
           </span>
-          <span className="font-mono-tech rounded-full border border-black/10 bg-white/90 px-2.5 py-0.5 text-[11px] text-[var(--ink-secondary)] backdrop-blur-sm">
+          <span className="font-mono-tech rounded-full border border-[var(--border)] bg-[var(--badge-bg)] px-2.5 py-0.5 text-[11px] text-[var(--ink-secondary)] backdrop-blur-sm">
             {project.category}
           </span>
         </div>
@@ -110,7 +110,7 @@ export function ProjectCard({ project, index, onSelect }: ProjectCardProps) {
               rel="noopener noreferrer"
               onClick={() => play('click')}
               aria-label={`${project.name} live site`}
-              className="inline-flex items-center gap-1 rounded-full bg-[var(--ink)] px-3 py-1.5 text-xs font-medium text-white transition-opacity hover:opacity-85"
+              className="inline-flex items-center gap-1 rounded-full bg-[var(--cta-bg)] px-3 py-1.5 text-xs font-medium text-[var(--cta-ink)] transition-opacity hover:opacity-85"
             >
               <span>Live</span>
               <ArrowUpRight className="h-3.5 w-3.5" />

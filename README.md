@@ -10,7 +10,9 @@ src/
 │   └── portfolio.ts          # Profile, 7 live projects, experience, education & skills
 ├── lib/
 │   ├── soundContext.ts       # Sound context & useSound() hook
-│   └── sound.tsx             # Zero-dependency Web Audio synthesizer (click, switch, copy, open, close)
+│   ├── sound.tsx             # Zero-dependency Web Audio synthesizer (click, switch, copy, open, close)
+│   ├── themeContext.ts       # Theme context & useTheme() hook
+│   └── theme.tsx             # Light & Dark theme provider with localStorage persistence
 └── components/
     ├── Highlight.tsx         # Marker-sweep typography highlight effect
     ├── Navbar.tsx            # Minimal header + Sound On/Off toggle

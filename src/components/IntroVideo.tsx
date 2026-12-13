@@ -90,7 +90,7 @@ export function IntroVideo() {
               play('click')
               fileInputRef.current?.click()
             }}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--border-strong)] bg-white px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--ink)]"
+            className="inline-flex cursor-pointer items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--card-bg)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink-secondary)] transition-colors hover:bg-[var(--surface)] hover:text-[var(--ink)]"
           >
             <Upload className="h-3.5 w-3.5" />
             <span>{hasVideo ? 'Swap intro clip' : 'Preview local video'}</span>
