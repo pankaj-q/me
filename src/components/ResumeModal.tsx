@@ -38,8 +38,8 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={() => {
-            play('close')
-            onClose()
+            play("close");
+            onClose();
           }}
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-3 backdrop-blur-sm sm:p-6"
         >
@@ -60,8 +60,12 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                 <p className="font-mono-tech text-[11px] uppercase tracking-wider text-[var(--ink-muted)]">
                   Resume Preview
                 </p>
-                <h3 id="resume-modal-title" className="font-serif-display text-xl text-[var(--ink)] sm:text-2xl">
-                  {PROFILE.name} — <span className="italic">Curriculum Vitae</span>
+                <h3
+                  id="resume-modal-title"
+                  className="font-serif-display text-xl text-[var(--ink)] sm:text-2xl"
+                >
+                  {PROFILE.name} —{" "}
+                  <span className="italic">Curriculum Vitae</span>
                 </h3>
               </div>
 
@@ -70,7 +74,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                   href={PROFILE.resumeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={() => play('click')}
+                  onClick={() => play("click")}
                   className="inline-flex items-center gap-1 rounded-full border border-[var(--border-strong)] bg-[var(--surface)] px-3.5 py-1.5 text-xs font-medium text-[var(--ink)] transition-colors hover:bg-[var(--surface-muted)]"
                 >
                   <span>Open</span>
@@ -80,7 +84,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                 <a
                   href={PROFILE.resumeUrl}
                   download="Pankaj_Kumar_Resume.pdf"
-                  onClick={() => play('copy')}
+                  onClick={() => play("copy")}
                   className="inline-flex items-center gap-1.5 rounded-full bg-[var(--cta-bg)] px-4 py-1.5 text-xs font-medium text-[var(--cta-ink)] transition-opacity hover:opacity-85"
                 >
                   <Download className="h-3.5 w-3.5" />
@@ -90,8 +94,8 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
                 <button
                   type="button"
                   onClick={() => {
-                    play('close')
-                    onClose()
+                    play("close");
+                    onClose();
                   }}
                   aria-label="Close resume preview"
                   className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--ink)] transition-colors hover:bg-[var(--surface-muted)]"
@@ -104,10 +108,10 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
             {/* Crisp Cross-Browser Resume Preview */}
             <div className="flex-1 overflow-y-auto bg-[var(--surface)] p-4 sm:p-8">
               <div className="mx-auto max-w-2xl overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-sm">
-                <img
-                  src="/media/resume-preview.png"
-                  alt="Pankaj Kumar Resume Preview"
-                  className="block h-auto w-full select-none"
+                <iframe
+                  src={`${PROFILE.resumeUrl}?v=2`}
+                  title="Resume Preview"
+                  className="block w-full h-[900px] border-0"
                 />
               </div>
             </div>
@@ -115,5 +119,5 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
         </motion.div>
       )}
     </AnimatePresence>
-  )
+  );
 }
