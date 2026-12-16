@@ -109,7 +109,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
             <div className="flex-1 overflow-y-auto bg-[var(--surface)] p-4 sm:p-8">
               <div className="mx-auto max-w-2xl overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-sm">
                 <img
-                  src="/media/resume-preview.png"
+                  src="/media/resume-preview.png?v=99"
                   alt="Pankaj Kumar Resume Preview"
                   className="block h-auto w-full select-none"
                 />
