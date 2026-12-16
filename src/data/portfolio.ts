@@ -20,21 +20,21 @@ export interface Project {
 }
 
 export const PROFILE = {
-  name: 'Pankaj Kumar',
-  role: 'Backend Developer / SDE',
+  name: "Pankaj Kumar",
+  role: "Backend Developer / SDE",
   batch: "B.Tech CSE & IT '27",
-  location: 'India · Open to Backend & Full-Stack Roles',
-  email: 'codepankaj84@gmail.com',
-  secondaryEmail: 'pankajq@icloud.com',
-  phone: '+91-8449309324',
-  github: 'https://github.com/pankaj-q',
-  linkedin: 'https://www.linkedin.com/in/pankaj-q/',
-  resumeUrl: '/Pankaj_Kumar_Resume.pdf',
+  location: "India · Open to Backend & Full-Stack Roles",
+  email: "codepankaj84@gmail.com",
+  secondaryEmail: "pankajq@icloud.com",
+  phone: "+91-8449309324",
+  github: "https://github.com/pankaj-q",
+  linkedin: "https://www.linkedin.com/in/pankaj-q/",
+  resumeUrl: "/Pankaj_Kumar_Resume.pdf?v=2",
   introVideoUrl:
     import.meta.env.VITE_INTRO_VIDEO_URL?.trim() ||
-    'https://d1z4zh79u18twt.cloudfront.net/intro.mp4',
-  bio: 'Final-year Information Technology & Computer Science undergraduate engineering distributed Node.js & TypeScript backends, Redis-backed real-time systems, and applied AI workflows deployed on AWS.',
-}
+    "https://d1z4zh79u18twt.cloudfront.net/intro.mp4",
+  bio: "Final-year Information Technology & Computer Science undergraduate engineering distributed Node.js & TypeScript backends, Redis-backed real-time systems, and applied AI workflows deployed on AWS.",
+};
 
 export const PROJECTS: Project[] = [
   {
