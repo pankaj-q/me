@@ -79,7 +79,7 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
 
                 <a
                   href={PROFILE.resumeUrl}
-                  download="Pankaj_Kumar_Resume.pdf"
+                  download="Pankaj_Kumar_Resume.pdf?v=2"
                   onClick={() => play('copy')}
                   className="inline-flex items-center gap-1.5 rounded-full bg-[var(--cta-bg)] px-4 py-1.5 text-xs font-medium text-[var(--cta-ink)] transition-opacity hover:opacity-85"
                 >
