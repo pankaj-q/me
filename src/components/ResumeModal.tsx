@@ -108,10 +108,10 @@ export function ResumeModal({ open, onClose }: ResumeModalProps) {
             {/* Crisp Cross-Browser Resume Preview */}
             <div className="flex-1 overflow-y-auto bg-[var(--surface)] p-4 sm:p-8">
               <div className="mx-auto max-w-2xl overflow-hidden rounded-xl border border-[var(--border)] bg-white shadow-sm">
-                <iframe
-                  src={`${PROFILE.resumeUrl}?v=2`}
-                  title="Resume Preview"
-                  className="block w-full h-[900px] border-0"
+                <img
+                  src="/media/resume-preview.png"
+                  alt="Pankaj Kumar Resume Preview"
+                  className="block h-auto w-full select-none"
                 />
               </div>
             </div>
