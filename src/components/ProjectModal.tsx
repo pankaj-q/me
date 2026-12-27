@@ -13,7 +13,7 @@ interface ProjectModalProps {
 function ModalPreview({ project }: { project: Project }) {
   const [videoFailed, setVideoFailed] = useState(false)
 
-  if (videoFailed) {
+  if (videoFailed || !project.videoUrl) {
     return (
       <img
         src={project.posterUrl}

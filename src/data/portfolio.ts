@@ -14,7 +14,7 @@ export interface Project {
   stack: string[]
   liveUrl: string
   githubUrl: string
-  videoUrl: string
+  videoUrl?: string
   posterUrl: string
   featured?: boolean
 }
@@ -38,8 +38,31 @@ export const PROFILE = {
 
 export const PROJECTS: Project[] = [
   {
-    id: 'astraai',
+    id: 'lexic',
     index: '01',
+    name: 'Lexic',
+    tagline: 'Command-Driven AI Shorts Editor',
+    category: 'AI & Agents',
+    year: '2026',
+    summary:
+      'Command-driven AI short-video studio that turns raw podcast and talking-head footage into approved 9:16 viral shorts — cut, captioned, and zoomed entirely by typed or spoken commands in English, Hindi, and Hinglish.',
+    metrics: ['32 studio SFX', 'whisper-large-v3 ASR', 'Live 9:16 previews', 'npx lexic-ai CLI'],
+    highlights: [
+      'Built a command-only editing pipeline (no timelines): FFmpeg ingest and word-level ASR feed a free-LLM AI Director that emits Zod-validated ClipEDL JSON for instant, fully reversible 9:16 Remotion previews.',
+      'Shipped English, Hindi, and Hinglish captions with script-primed whisper-large-v3, active-word scaling, snap-punch zooms, and 32 locally synthesized royalty-free SFX with contextual word matching.',
+      'Packaged a standalone 51 kB `lexic-ai` npm CLI (doctor, presets, analyze-style, edit, studio) alongside an optional multi-user stack with Supabase RLS, B2/R2 24-hour auto-delete uploads, Upstash quotas, and a locked Modal worker.',
+    ],
+    architecture:
+      'Next.js 15 Studio → FFmpeg Ingest + Word-Level ASR → Free LLM AI Director (Zod ClipEDL contract) → Guardrails → Live 9:16 Remotion Preview → MP4 / Instagram Reels Export.',
+    stack: ['Next.js 15', 'Remotion', 'FFmpeg', 'Whisper ASR', 'Gemini/Groq', 'Supabase'],
+    liveUrl: 'https://lexic.bpankaj.online',
+    githubUrl: 'https://github.com/pankaj-q/Lexic',
+    videoUrl: '',
+    posterUrl: '/media/lexic.jpg',
+  },
+  {
+    id: 'astraai',
+    index: '02',
     name: 'AstraAI',
     tagline: 'Multi-Agent AI Workspace',
     category: 'AI & Agents',
@@ -63,7 +86,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'vync',
-    index: '02',
+    index: '03',
     name: 'Vync',
     tagline: 'Real-Time Chat Infrastructure',
     category: 'Backend & Systems',
@@ -87,7 +110,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'hearthair',
-    index: '03',
+    index: '04',
     name: 'HearthAir',
     tagline: 'Winter Smog Advisory Engine',
     category: 'Backend & Systems',
@@ -111,7 +134,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'kinetic',
-    index: '04',
+    index: '05',
     name: 'Kinetic',
     tagline: 'Autonomous Career Agent OS',
     category: 'AI & Agents',
@@ -135,7 +158,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'voxly',
-    index: '05',
+    index: '06',
     name: 'Voxly',
     tagline: 'Local macOS Voice-to-Text',
     category: 'Full-Stack & Native',
@@ -158,7 +181,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'gosafe',
-    index: '06',
+    index: '07',
     name: 'GoSafe',
     tagline: 'Intercity Bus Booking Platform',
     category: 'Full-Stack & Native',
@@ -181,7 +204,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'weathergpt',
-    index: '07',
+    index: '08',
     name: 'WeatherGPT',
     tagline: 'Conversational Weather Intelligence',
     category: 'AI & Agents',

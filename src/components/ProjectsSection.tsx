@@ -159,15 +159,23 @@ export function ProjectsSection() {
                   }}
                   className="group relative aspect-[16/10] cursor-pointer overflow-hidden border-b border-[var(--border)] bg-[var(--surface)] md:aspect-auto md:min-h-[380px] md:border-b-0 md:border-r"
                 >
-                  <video
-                    src={currentProject.videoUrl}
-                    poster={currentProject.posterUrl}
-                    autoPlay
-                    loop
-                    muted
-                    playsInline
-                    className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-                  />
+                  {currentProject.videoUrl ? (
+                    <video
+                      src={currentProject.videoUrl}
+                      poster={currentProject.posterUrl}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                  ) : (
+                    <img
+                      src={currentProject.posterUrl}
+                      alt={currentProject.name}
+                      className="h-full w-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                    />
+                  )}
 
                   <div
                     aria-hidden="true"
